@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <span>Welcome, {{username}} ({{role}}) 👋</span>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="container">
+
+    <!-- ACTION SECTION -->
+    <div class="card">
+        {% if role == "patient" %}
+            <a href="/appointment" class="action-btn">➕ Book Appointment</a>
+        {% else %}
+            <h3>Doctor Panel 👨‍⚕️</h3>
+            <p>You can view your patients and their appointment slots.</p>
+        {% endif %}
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="card">
+        <h2>Appointments</h2>
+
+        <ul>
+        {% for a in appointments %}
+            <li>
+
+                {% if role == "doctor" %}
+                    👤 Patient: {{a[1]}} | 📅 {{a[4]}} | ⏰ {{a[5]}}
+                {% else %}
+                    👨‍⚕️ Doctor: {{a[2]}} ({{a[3]}}) | 📅 {{a[4]}} | ⏰ {{a[5]}}
+                {% endif %}
+
+                {% if role == "patient" %}
+                    <a href="/delete_appointment/{{a[0]}}" class="delete-btn">❌ Delete</a>
+                {% endif %}
+
+            </li>
+        {% endfor %}
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>

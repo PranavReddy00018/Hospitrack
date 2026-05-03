@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointment</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">Book Appointment</div>
+
+<div class="container">
+<div class="card">
+
+<form action="/add_appointment" method="POST">
+
+<select name="doctor_name">
+{% for d in doctors %}
+<option value="{{d[0]}}">
+{{d[0]}} ({{d[1]}})
+</option>
+{% endfor %}
+</select><br>
+
+<input type="date" name="date"><br>
+<input type="time" name="time"><br>
+
+<button type="submit">Book</button>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
